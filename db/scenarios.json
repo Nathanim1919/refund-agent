@@ -33,5 +33,6 @@
   {"id": "one_of_four_already_refunded", "customer": "nahom",
    "units": ["unit_nahom_mug_1", "unit_nahom_mug_2", "unit_nahom_mug_3", "unit_nahom_mug_4"],
    "message": "All four mugs were broken, please refund them.",
-   "expected": null, "rules": ["already_refunded"]}
+   "expected": "AUTO_REFUND", "rules": [],
+   "excluded": {"unit_nahom_mug_1": "already_refunded"}}
 ]
