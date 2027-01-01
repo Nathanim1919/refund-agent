@@ -8,7 +8,7 @@
    "expected": "AUTO_REFUND", "rules": []},
   {"id": "expensive_first_claim", "customer": "dawit", "units": ["unit_dawit_headphones"],
    "message": "My studio headphones came with a cracked band. I want my money back.",
-   "expected": "HUMAN", "rules": ["amount_over_limit"]},
+   "expected": "HUMAN", "rules": ["amount_over_limit", "refund_total_over_limit"]},
   {"id": "claim_during_gap", "customer": "sara", "units": ["unit_sara_kettle"],
    "message": "Bad luck again, now the kettle doesn't work.",
    "expected": "HUMAN", "rules": ["recent_auto_refund"]},

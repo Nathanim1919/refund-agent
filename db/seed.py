@@ -13,7 +13,7 @@ from pathlib import Path
 import psycopg
 
 DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "postgresql://refund:refund@localhost:5433/refund_agent"
+    "DATABASE_URL", "postgresql://refund:refund@localhost:55432/refund_agent"
 )
 NOW = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
 SCHEMA = Path(__file__).with_name("schema.sql")

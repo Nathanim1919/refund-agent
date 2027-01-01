@@ -1,0 +1,38 @@
+AMOUNT_LIMIT_CENTS = 5000
+AUTO_REFUND_GAP_DAYS = 14
+CLAIM_LIMIT = 4
+REFUND_TOTAL_LIMIT_CENTS = 10000
+
+
+def decide(
+    *,
+    request_cents,
+    recent_claims,
+    recent_refund_cents,
+    days_since_last_auto_refund,
+    shared_card,
+    shared_address,
+):
+    reasons = []
+    if request_cents > AMOUNT_LIMIT_CENTS:
+        reasons.append("amount_over_limit")
+    if (
+        days_since_last_auto_refund is not None
+        and days_since_last_auto_refund <= AUTO_REFUND_GAP_DAYS
+    ):
+        reasons.append("recent_auto_refund")
+
+    if recent_claims + 1 >= CLAIM_LIMIT:
+        reasons.append("too_many_claims")
+
+    if recent_refund_cents + request_cents > REFUND_TOTAL_LIMIT_CENTS:
+        reasons.append("refund_total_over_limit")
+
+    if shared_card:
+        reasons.append("shared_card")
+    if shared_address:
+        reasons.append("shared_address")
+
+    if reasons:
+        return "HUMAN", reasons
+    return "AUTO_REFUND", reasons
