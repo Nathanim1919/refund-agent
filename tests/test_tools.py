@@ -65,3 +65,19 @@ def test_llm_is_not_told_about_linked_accounts(conn):
     result, _ = propose(conn, "liya", ["unit_liya_toaster"])
     assert result["status"] == "PENDING_REVIEW"
     assert "shared_address" not in str(result)
+
+
+def test_waiting_refund_is_not_called_refunded(conn):
+    """Dawit was once told his $400 was "already refunded" while it was in review."""
+    unit = "unit_dawit_headphones"
+    propose(conn, "dawit", [unit])
+    result, bank = propose(conn, "dawit", [unit])
+    assert result["left_out"] == {unit: "refund_in_progress"}
+    assert bank.refunds == {}
+
+
+def test_paid_refund_is_called_refunded(conn):
+    unit = "unit_hana_headphones"
+    propose(conn, "hana", [unit])
+    result, _ = propose(conn, "hana", [unit])
+    assert result["left_out"] == {unit: "already_refunded"}

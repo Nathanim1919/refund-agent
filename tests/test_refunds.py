@@ -56,7 +56,7 @@ def test_denied_attempt_is_kept_in_history(conn):
 def test_same_item_cannot_be_requested_twice(conn):
     create(conn, *HANA)
     second = create(conn, *HANA)
-    assert (second["status"], second["reasons"]) == ("DENIED", ["already_refunded"])
+    assert (second["status"], second["reasons"]) == ("DENIED", ["refund_in_progress"])
 
 
 def test_requests_at_the_same_moment_cannot_all_be_automatic(conn):

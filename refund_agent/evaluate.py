@@ -1,4 +1,4 @@
-from refund_agent.facts import get_history, get_item, get_links, is_refunded
+from refund_agent.facts import get_history, get_item, get_links, get_refund_status
 from refund_agent.policy import check_item, decide
 
 
@@ -19,7 +19,7 @@ def evaluate(conn, customer_id, unit_ids, now):
         owner, price_cents, delivered_at = item
         problem = check_item(
             owned=owner == customer_id,
-            already_refunded=is_refunded(conn, unit_id),
+            refund_status=get_refund_status(conn, unit_id),
             days_since_delivery=(now - delivered_at).days if delivered_at else None,
         )
         if problem:

@@ -12,7 +12,7 @@ NORMAL_REQUEST = {
     "shared_address": False,
     "not_delivered": False,
 }
-NORMAL_ITEM = {"owned": True, "already_refunded": False, "days_since_delivery": 5}
+NORMAL_ITEM = {"owned": True, "refund_status": None, "days_since_delivery": 5}
 
 
 def test_normal_request_is_refunded_automatically():
@@ -78,7 +78,9 @@ def test_reviewer_sees_every_reason():
         ({"days_since_delivery": 30}, None),
         ({"days_since_delivery": 31}, "outside_return_window"),
         ({"days_since_delivery": None}, None),  # not delivered: decide() handles it
-        ({"already_refunded": True}, "already_refunded"),
+        ({"refund_status": "SUCCEEDED"}, "already_refunded"),
+        ({"refund_status": "PENDING_REVIEW"}, "refund_in_progress"),
+        ({"refund_status": "UNKNOWN"}, "refund_in_progress"),
         ({"owned": False}, "not_your_order"),
     ],
 )
@@ -87,5 +89,5 @@ def test_check_item(change, expected):
 
 
 def test_someone_elses_item_reveals_nothing_else():
-    answer = check_item(owned=False, already_refunded=True, days_since_delivery=200)
+    answer = check_item(owned=False, refund_status="SUCCEEDED", days_since_delivery=200)
     assert answer == "not_your_order"

@@ -54,7 +54,9 @@ def run(history, message, conn, provider, customer_id, now):
             return response.output_text
 
         for call in calls:
+            print(f"Calling: {call.name} with args: {call.arguments}")
             result = run_tool(call, conn, provider, customer_id, now)
+            print(f"Result: {str(result)[:200]}")
             history.append(
                 {
                     "type": "function_call_output",

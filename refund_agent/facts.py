@@ -53,6 +53,19 @@ def get_history(conn, customer_id, now):
     }
 
 
+def get_refund_status(conn, unit_id):
+    row = conn.execute(
+        """
+        SELECT refund_requests.status
+        FROM refund_items
+        JOIN refund_requests ON refund_requests.id = refund_items.request_id
+        WHERE refund_items.order_unit_id = %s AND refund_items.active
+        """,
+        (unit_id,),
+    ).fetchone()
+    return row[0] if row else None
+
+
 def is_refunded(conn, unit_id):
     return conn.execute(
         """

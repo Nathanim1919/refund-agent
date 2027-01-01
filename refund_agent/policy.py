@@ -6,11 +6,13 @@ RETURN_WINDOW_DAYS = 30
 HISTORY_DAYS = 90
 
 
-def check_item(*, owned, already_refunded, days_since_delivery):
+def check_item(*, owned, refund_status, days_since_delivery):
     if not owned:
         return "not_your_order"
-    if already_refunded:
+    if refund_status == "SUCCEEDED":
         return "already_refunded"
+    if refund_status is not None:
+        return "refund_in_progress"
     if days_since_delivery is not None and days_since_delivery > RETURN_WINDOW_DAYS:
         return "outside_return_window"
     return None
