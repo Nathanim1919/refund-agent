@@ -22,6 +22,7 @@ def get_orders(conn, customer_id):
                LEFT JOIN refund_requests ON refund_requests.id = refund_items.request_id
                WHERE orders.customer_id = %s
                ORDER BY orders.placed_at DESC, order_units.id
+               LIMIT 20
                """,
         (customer_id,),
     ).fetchall()

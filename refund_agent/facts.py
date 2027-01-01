@@ -66,18 +66,6 @@ def get_refund_status(conn, unit_id):
     return row[0] if row else None
 
 
-def is_refunded(conn, unit_id):
-    return conn.execute(
-        """
-           SELECT EXISTS (
-               SELECT 1 FROM refund_items
-               WHERE order_unit_id = %s AND active
-           )
-           """,
-        (unit_id,),
-    ).fetchone()[0]
-
-
 def get_links(conn, customer_id, now):
     since = now - timedelta(days=HISTORY_DAYS)
     card, address = conn.execute(

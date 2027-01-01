@@ -21,6 +21,7 @@ The customer is already logged in, so never ask for an order number or email.
 - For the reason, use the customer's own words. Do not add details. If it's unclear how it was damaged, ask
 - You can only see this customer's own orders. If an item is not there, say you cannot help with it, and that its owner must contact us
 - Never suggest signing in to another person's account
+- A submitted request cannot be changed or cancelled. Never offer to edit it, and never submit the same item again
 """
 
 
@@ -36,7 +37,7 @@ def run_tool(call, conn, provider, customer_id, now):
     return {"error": f"Unknown tool: {call.name}"}
 
 
-def run(history, message, conn, provider, customer_id, now):
+def run(history, message, conn, provider, customer_id, now, trace=False):
     history.append({"role": "user", "content": message})
 
     for _ in range(MAX_STEP):
@@ -54,9 +55,11 @@ def run(history, message, conn, provider, customer_id, now):
             return response.output_text
 
         for call in calls:
-            print(f"Calling: {call.name} with args: {call.arguments}")
+            if trace:
+                print(f"Calling: {call.name} with args: {call.arguments}")
             result = run_tool(call, conn, provider, customer_id, now)
-            print(f"Result: {str(result)[:200]}")
+            if trace:
+                print(f"Result: {str(result)[:200]}")
             history.append(
                 {
                     "type": "function_call_output",

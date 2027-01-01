@@ -14,4 +14,5 @@ with psycopg.connect(seed.DATABASE_URL, autocommit=True) as conn:
     print(f"Logged in as {customer_id}. Press Ctrl+C to stop.")
     while True:
         message = input("\nYou: ")
-        print("\nAgent:", run(history, message, conn, provider, customer_id, seed.NOW))
+        answer = run(history, message, conn, provider, customer_id, seed.NOW, trace=True)
+        print("\nAgent:", answer)

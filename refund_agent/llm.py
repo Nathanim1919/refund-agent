@@ -24,7 +24,7 @@ TOOLS = [
     {
         "type": "function",
         "name": "propose_refund",
-        "description": "Ask for a refund. The result says if it was paid, denied, or needs review.",
+        "description": "Ask for a new refund. It cannot change an existing request. The result says if it was paid, denied, or needs review.",
         "parameters": ProposeRefund.model_json_schema(),
     },
 ]
