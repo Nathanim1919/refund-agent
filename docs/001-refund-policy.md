@@ -36,9 +36,12 @@ All numbers are starting guesses. They live in config and are tuned from outcome
 
 ## Details
 
-- If some items in a request were already refunded, drop them and apply the rules
-  to the rest. Tell the customer which items were left out and why. If no items
-  remain, deny the request.
+- If some items in a request cannot be refunded (already refunded, too late, or not
+  the customer's), drop them and apply the rules to the rest. Tell the customer
+  which items were left out and why. If no items remain, deny the request.
+- An item that does not exist gets the same answer as someone else's item, so nobody
+  can discover which orders are real.
+- If an item has not been delivered yet, a person decides. It may be lost.
 - Claims are counted whether they were paid, denied, or are still pending.
 - The 14-day gap removes automatic approval. It does not stop the customer asking.
 - Code calculates the amount from the order. The model never supplies it.
@@ -72,8 +75,6 @@ Alternatives rejected:
 
 ## Open questions
 
-- A request mixes valid items with items that are too old, or that belong to
-  someone else. Drop those too, or treat the request differently?
 - What share of purchases, and how many orders, should rule 6 use?
 - Rule 8 may flood reviewers for dorms and offices. Should it need a second signal?
 

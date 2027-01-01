@@ -11,7 +11,7 @@ def check_item(*, owned, already_refunded, days_since_delivery):
         return "not_your_order"
     if already_refunded:
         return "already_refunded"
-    if days_since_delivery > RETURN_WINDOW_DAYS:
+    if days_since_delivery is not None and days_since_delivery > RETURN_WINDOW_DAYS:
         return "outside_return_window"
     return None
 
@@ -24,6 +24,7 @@ def decide(
     days_since_last_auto_refund,
     shared_card,
     shared_address,
+    not_delivered,
 ):
     reasons = []
     if request_cents > AMOUNT_LIMIT_CENTS:
@@ -45,6 +46,8 @@ def decide(
     if shared_address:
         reasons.append("shared_address")
 
+    if not_delivered:
+        reasons.append("not_delivered")
     if reasons:
         return "HUMAN", reasons
     return "AUTO_REFUND", reasons

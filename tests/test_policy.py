@@ -10,6 +10,7 @@ NORMAL_REQUEST = {
     "days_since_last_auto_refund": None,
     "shared_card": False,
     "shared_address": False,
+    "not_delivered": False,
 }
 NORMAL_ITEM = {"owned": True, "already_refunded": False, "days_since_delivery": 5}
 
@@ -41,6 +42,7 @@ def test_just_inside_the_limit_is_automatic(change):
         ({"recent_refund_cents": 6001}, "refund_total_over_limit"),
         ({"shared_card": True}, "shared_card"),
         ({"shared_address": True}, "shared_address"),
+        ({"not_delivered": True}, "not_delivered"),
     ],
 )
 def test_each_rule_sends_the_request_to_a_human(change, reason):
@@ -55,6 +57,7 @@ def test_reviewer_sees_every_reason():
         days_since_last_auto_refund=5,
         shared_card=True,
         shared_address=True,
+        not_delivered=True,
     )
     assert decision == "HUMAN"
     assert set(reasons) == {
@@ -64,6 +67,7 @@ def test_reviewer_sees_every_reason():
         "refund_total_over_limit",
         "shared_card",
         "shared_address",
+        "not_delivered",
     }
 
 
@@ -73,6 +77,7 @@ def test_reviewer_sees_every_reason():
         ({}, None),
         ({"days_since_delivery": 30}, None),
         ({"days_since_delivery": 31}, "outside_return_window"),
+        ({"days_since_delivery": None}, None),  # not delivered: decide() handles it
         ({"already_refunded": True}, "already_refunded"),
         ({"owned": False}, "not_your_order"),
     ],
