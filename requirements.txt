@@ -1,2 +1,5 @@
 psycopg[binary]>=3.2
+pydantic>=2.12
 pytest>=8
+openai>=2
+python-dotenv>=1
